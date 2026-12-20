@@ -1,0 +1,18 @@
+.versionCheck{border-radius:2rem;padding:0 14px;color:#07508c;background:#f4fcff;font:850 14px/1.2 Nunito,sans-serif;min-height:40px;white-space:nowrap;box-shadow:0 3px 0 #0478bd,0 5px 9px #0464992b}
+#port .versionCheck{margin-left:auto;align-self:center}
+#port .versionCheck[data-status=ready]{font-size:clamp(11px,3.25vw,14px);padding:0 10px}
+#app.map .daily{bottom:5.65%;height:9.1%}
+#app.map .versionCheck{position:absolute;bottom:.37%;min-height:0;height:3.85%;min-width:6.6rem;font-size:.86rem;box-shadow:none;color:white;background:#046399e6}
+.versionCheck[data-status=ready],#app.map .versionCheck[data-status=ready]{background:#ffea62;color:#573600}
+.phoneCard{display:none}
+@media(min-width:960px) and (min-height:580px){
+ .phoneCard{position:absolute;right:clamp(30px,5.6vw,108px);bottom:5.2%;display:grid;justify-items:center;width:clamp(182px,17.2vw,228px);padding:6px 12px 14px;color:#024d8b;background:#fff;border-radius:25px;box-shadow:0 5px #0681c1,0 10px 18px #0068b74d;line-height:1.3}
+ .phoneCard img{width:min(100%,24vh);aspect-ratio:1;display:block}
+ .phoneCard strong{font:640 clamp(17px,1.5vw,21px)/1.25 Fredoka,Nunito,sans-serif}
+ .phoneCard p{font:800 14px/1.4 Nunito,sans-serif;color:#33688f}
+ .rightbank{top:15%;width:min(25vw,35vh);right:4.25%}
+ .leftbank{top:32%}
+}
+@media(max-height:730px){#port .top{top:max(7px,env(safe-area-inset-top))}#port .versionCheck,#port #share{min-height:37px;padding:7px 11px}}
+@media(max-width:355px){#port .top{left:10px;right:10px}#port #share{font-size:16px;padding:8px 11px;gap:5px}#port .versionCheck{font-size:12px;padding:0 9px}}
+@media(display-mode: standalone){#install{display:none!important}}

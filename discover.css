@@ -1,0 +1,73 @@
+/* Four-island map, with Biru in the channel between the two rows. */
+.map .island{width:47%;height:23.8%;max-height:11.7rem;left:2%;bottom:56%}
+.map .i1,.map .i3{left:auto;right:2%}
+.map .i2,.map .i3{bottom:17.9%}
+.map .i1{bottom:54.7%}
+.map .i2{bottom:19.3%}
+.map .buddy{width:27%;height:11.6%;bottom:43%;right:36.5%;z-index:2}
+.map .sign{width:98%;min-width:0;font-size:1.13rem;padding:0 .26rem 0 .64rem;gap:.15rem;height:2.62rem}
+.map .i3 .sign{font-size:1.06rem}
+.map .i3 .sign i{background:linear-gradient(#ffb937,#ff8612);box-shadow:0 .115rem #d9650d}
+.map .sign i{min-width:1.8rem}
+.map .landpic{height:calc(100% - 1.55rem)}
+@media(max-aspect-ratio:9/20){
+ .map .island{max-height:12rem}
+ .map .buddy{height:12%;width:30%;right:35%;bottom:42%}
+}
+@media(min-aspect-ratio:3/5){
+ .map .island{height:23.2%}
+ .map .buddy{height:10.2%;bottom:44.2%}
+ .map .sign{max-width:12.6rem}
+}
+.collection .stickers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slot .sprite{height:100%;object-fit:contain;max-width:74%}
+.tile:has(.sprite){font-size:1.16rem;padding-inline:.18rem}
+.sideBySide{display:flex;position:absolute;width:112%;height:90%;align-items:center;justify-content:space-between}
+.sideBySide>.img,.sideBySide>.silhouette{height:100%;width:43.5%;object-fit:contain}
+.sideBySide i{width:10%;height:.44rem;border-top:.39rem dotted #32b4ea}
+.silhouette{display:block}
+.silhouette img{filter:brightness(0);opacity:.88;object-fit:contain;width:100%;height:100%}
+/* Boards support a two-tap alternative to pointer capture. */
+.discovery .progress{margin:.72rem 0 .95rem}
+.discovery .workpad{width:94%;max-width:28rem;padding:.6rem .8rem .28rem;background:linear-gradient(#fff 5%,#e9f8ff 52%,#fff 95%)}
+.workpad .prompt{padding:0 .21rem 0 .48rem;margin:0 auto .64rem}
+.workpad .prompt h2{font-size:1.27rem;line-height:1.04;max-width:17.5rem;text-wrap:balance}
+.workpad .prompt .listen{flex-shrink:0}
+.old .map .sign{padding-right:2.42rem}
+.old .map .i3 .sign{font-size:1rem}
+.tile2 .slot>.sprite{transform:none}
+.discovery .bottom{margin:1rem 0 1.25rem}
+.discovery .guideText{line-height:1.1;font-size:1.13rem;text-align:center;margin:.45rem auto 0;min-height:2.42rem}
+.discovery .guideText .star{width:1.52rem;height:1.52rem;flex-shrink:0}
+#board{position:relative;flex:1;min-height:0;width:100%;display:flex;justify-content:space-between;touch-action:none}
+.side{display:grid;width:30.5%;grid-template-columns:100%;grid-template-rows:repeat(var(--rows),minmax(0,1fr))}
+.piece{display:flex;border-radius:1.28rem;touch-action:none;margin:.22rem 0;position:relative;min-width:0;min-height:0;background:#fff;box-shadow:0 0 0 .12rem #c0e6fc,0 .2rem 0 #8ecfee;z-index:1}
+.piece>.img,.piece>.silhouette{position:absolute;width:89%;height:91%;object-fit:contain}
+.piece .pin{display:block;position:absolute;width:1.06rem;height:1.06rem;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--inkpin);box-shadow:0 0 0 .16rem white,0 .12rem .16rem .15rem #00539134}
+.s0 .pin{left:100%}
+.s1 .pin{left:0;background:#58b5eb}
+.piece b{display:none}
+.piece:active{transform:none}
+.piece.picked,.piece.near,.piece.press{background:#fff6c8;box-shadow:inset 0 0 0 .21rem #ffbf15,0 .14rem 0 #eca22a}
+.piece.picked .pin{background:#ffb913;box-shadow:0 0 0 .15rem white,0 0 0 .38rem #ffdb5599}
+.piece.connected{background:#e7fff6;box-shadow:inset 0 0 0 .13rem #35c892,0 .16rem 0 #8ad9cd;cursor:default}
+.connected .pin{background:var(--inkpin)}
+.piece.connected b{display:flex;align-items:center;justify-content:center;border-radius:100%;border:.11rem solid white;color:white;background:#04b784;width:1.42rem;height:1.42rem;position:absolute;bottom:.06rem;right:.06rem}
+.s1 .piece.connected b{right:auto;left:.06rem}
+.piece.connected .ic{width:.96rem;height:.96rem;stroke-width:4}
+.piece.oops{animation:nudge .45s}
+.wires{position:absolute;top:0;left:30.5%;width:39%;height:100%;overflow:visible;fill:none}
+.wires path{vector-effect:non-scaling-stroke;stroke-width:.34rem;stroke-linecap:round}
+#rubber{stroke-dasharray:8 8}
+.follow{flex-direction:column;align-items:center;border-radius:1.45rem;background:#e6f7ff;box-shadow:inset 0 0 0 .12rem #bde9ff;overflow:hidden}
+.goalPair{display:flex;align-items:center;justify-content:space-between;padding:.45rem;width:100%;height:38%;min-height:0}
+.goalPair .sprite{height:100%;width:31%;object-fit:contain}
+.goalPair span{min-width:0;flex:1;font-size:1.08rem;text-align:center}
+.track{width:100%;height:60%;overflow:visible}
+.runner circle:first-child{animation:pulse .9s infinite alternate;transform-origin:center;transform-box:fill-box}
+@media(max-height:660px){
+ .discovery .progress{margin:.36rem 0 .65rem}
+ .discovery .bottom{margin:.66rem 0 .85rem}
+ .discovery .guideText{min-height:2rem;margin:.35rem 0 0}
+ .piece{margin:.19rem 0}
+}

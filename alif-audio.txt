@@ -1,0 +1,40 @@
+Pulau Alif • Arabic letter audio
+Recordings by Ruaa GHAREEB, Wikimedia Commons. CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+The letter clips (ar_*.mp3) and audio compilation are shared under this same license.
+The alphabet lesson and the original files are available here.
+https://en.wikiversity.org/wiki/Learn_Arabic_(Language_Of_Quran)/Alphabets
+28 names use the trimmed MP3 editions by AmalKit, https://amalkit.com/arabic-alphabet
+Hamza uses the Commons Ogg transcode. We adjusted levels, high-pass filtered and converted
+the files to mono MP3. Lam Alif combines the Lam and Alif clips with a brief pause.
+
+ar_alif.mp3  https://commons.wikimedia.org/wiki/File:Alif_A.wav
+ar_ba.mp3  https://commons.wikimedia.org/wiki/File:Baaudio.wav
+ar_ta.mp3  https://commons.wikimedia.org/wiki/File:Taaudio.wav
+ar_tha.mp3  https://commons.wikimedia.org/wiki/File:Thaaudio.wav
+ar_jim.mp3  https://commons.wikimedia.org/wiki/File:Jeemaudio.wav
+ar_ha.mp3  https://commons.wikimedia.org/wiki/File:Haaudio.wav
+ar_kha.mp3  https://commons.wikimedia.org/wiki/File:Khaaudio.wav
+ar_dal.mp3  https://commons.wikimedia.org/wiki/File:Dalaudio.wav
+ar_dhal.mp3  https://commons.wikimedia.org/wiki/File:Dzalaudio.wav
+ar_ra.mp3  https://commons.wikimedia.org/wiki/File:RAAUDIO.wav
+ar_zay.mp3  https://commons.wikimedia.org/wiki/File:ZaiAUDIO.wav
+ar_sin.mp3  https://commons.wikimedia.org/wiki/File:Senaudio.wav
+ar_shin.mp3  https://commons.wikimedia.org/wiki/File:Shenaudio.wav
+ar_sad.mp3  https://commons.wikimedia.org/wiki/File:Sadaudio.wav
+ar_dad.mp3  https://commons.wikimedia.org/wiki/File:Ddadaudio.wav
+ar_tta.mp3  https://commons.wikimedia.org/wiki/File:Ttaaudio.wav
+ar_zza.mp3  https://commons.wikimedia.org/wiki/File:Dddaudio.wav
+ar_ayn.mp3  https://commons.wikimedia.org/wiki/File:Aaaudio.wav
+ar_ghayn.mp3  https://commons.wikimedia.org/wiki/File:Ghaudio.wav
+ar_fa.mp3  https://commons.wikimedia.org/wiki/File:Faaudio.wav
+ar_qaf.mp3  https://commons.wikimedia.org/wiki/File:Qafaudio.wav
+ar_kaf.mp3  https://commons.wikimedia.org/wiki/File:Kafaudio.wav
+ar_lam.mp3  https://commons.wikimedia.org/wiki/File:Lamudio.wav
+ar_mim.mp3  https://commons.wikimedia.org/wiki/File:Maudio.wav
+ar_nun.mp3  https://commons.wikimedia.org/wiki/File:Naudio.wav
+ar_waw.mp3  https://commons.wikimedia.org/wiki/File:Wawaudio.wav
+ar_haa.mp3  https://commons.wikimedia.org/wiki/File:Haaaudio.wav
+ar_lamalif.mp3  Lam + Alif
+ar_hamza.mp3  https://commons.wikimedia.org/wiki/File:Hamza_h.wav
+ar_ya.mp3  https://commons.wikimedia.org/wiki/File:Yaaudio.wav

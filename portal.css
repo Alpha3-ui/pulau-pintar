@@ -1,0 +1,90 @@
+[hidden],#app[hidden]{display:none!important}
+body.welcomeWeb{height:100%;overflow:hidden;background:#00b2ef}
+#port,dialog,#msg{font:750 16px/1.35 Nunito,Arial,sans-serif;color:#064a87}
+#port{height:100%;width:100%;overflow:auto}
+.sky{width:100%;min-height:100%;position:relative;background:#38bdf8 url(./sea.webp) center/100% 100% no-repeat;display:flex;justify-content:center;align-items:center;isolation:isolate;padding:max(68px,env(safe-area-inset-top)) 12px max(26px,env(safe-area-inset-bottom))}
+.top{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;z-index:5;justify-content:flex-start}
+#share,.goInstall{border-radius:30px;padding:10px 16px;display:flex;gap:8px;background:#fff;color:#0367b7;font:610 18px Fredoka,Nunito,sans-serif;box-shadow:0 4px #0478bd,0 7px 12px #05649830;min-height:44px}
+#port svg{stroke-width:2.25;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;width:23px;height:23px}
+.core{width:100%;max-width:500px;display:flex;align-items:center;flex-direction:column;gap:clamp(10px,2vh,20px)}
+.wordmark{display:flex;align-items:baseline;justify-content:center;gap:.18em;position:relative;white-space:nowrap;transform:rotate(-4deg);line-height:1;font:700 min(14.3vw,9vh,77px)/1.1 Fredoka,Nunito,sans-serif;letter-spacing:-.024em;color:white;filter:drop-shadow(0 .075em 0 #00488f) drop-shadow(0 .06em .052em #003e9244);margin-bottom:5px}
+.wordmark b{display:inline-block;-webkit-text-stroke:.17em #0562b4;position:relative}
+.wordmark b:after{position:absolute;content:attr(data-copy);left:0;color:white;-webkit-text-stroke:0;text-shadow:0 .038em #8cd7ff}
+.wordmark b+b{transform:rotate(3deg) translateY(.04em)}
+.wordmark b+b:after{color:#ffe53a;text-shadow:0 .06em #ff9700}
+.mascot{position:relative;width:min(75vw,43vh,350px);display:grid;place-items:center;margin-bottom:6px}
+.mascot img{width:100%;height:auto;position:relative;filter:drop-shadow(2px 8px 4px #0070b54a);animation:floatWhale 3.7s ease-in-out infinite}
+@keyframes floatWhale{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.mascot:before{position:absolute;content:"";bottom:0;width:85%;height:13%;border-radius:100%;border:3px solid #d2faff;box-shadow:0 0 0 5px #88fbff9c,0 10px 0 #5aebf480;background:#009dcfbf}
+.mascot i{width:6%;aspect-ratio:1;position:absolute;left:-1%;top:37%;border-radius:50%;border:2px solid #c9ffff;background:radial-gradient(circle at 30% 28%,#fff 13%,transparent 16%),#b7f9ff6e}
+.mascot i+i{width:10%;left:95%;top:32%}.mascot i:nth-child(3){width:5%;left:90%;top:18%}
+.family{width:min(100%,422px);padding:21px 19px 15px;border-radius:30px;background:linear-gradient(#fff,#edfaff);border:3px solid white;box-shadow:0 6px #087fc0,0 10px 20px #006cbf55;text-align:center}
+.family h2{text-wrap:balance;font:640 clamp(18px,5.45vw,25px)/1.15 Fredoka,Nunito,sans-serif}
+.family p{font:800 clamp(14px,4vw,17px)/1.4 Nunito,sans-serif;color:#21659a;margin-top:5px}
+.family p b{color:#11add7;margin:0 3px}
+.webActions{margin-top:18px;display:grid;gap:15px}
+#port .webActions button,dialog button:not(#closeSheet){font:640 22px/1.15 Fredoka,Nunito,sans-serif;letter-spacing:.05px;gap:8px;min-height:56px;border-radius:40px;border:2px solid #f6a100;color:#663700;background:linear-gradient(#ffed60,#ffcd0c);box-shadow:0 4px #e28a00,inset 0 2px #fff794}
+#port .webActions button+button,dialog #copy{background:linear-gradient(#1cafff,#027cca);color:white;border-color:#038acf;box-shadow:0 4px #055ca8,inset 0 2px #6bd8ff}
+#port .webActions svg{width:26px;height:26px}
+#port .webActions .playTriangle{fill:#fff;width:21px;height:21px}
+#note{font-size:14px;margin:19px auto 0;color:#32698f;letter-spacing:.05px}
+
+
+
+.far{display:none;position:absolute;z-index:-1;top:37%;width:min(25vw,40vh,424px);filter:drop-shadow(0 8px 7px #0270ab33)}
+.far img{width:100%}.leftbank{left:5%}.rightbank{right:5%}
+dialog{width:min(92%,405px);padding:24px 22px;border:0;border-radius:26px;box-shadow:0 8px 0 #025a92;text-align:center}
+dialog::backdrop{background:#004a77aa;backdrop-filter:blur(4px)}
+dialog h2{font:650 26px Fredoka,Nunito,sans-serif}
+#closeSheet{position:absolute;top:12px;right:12px;background:#dff4ff;color:#006eb0;font-size:30px;border-radius:50%;width:42px;height:42px}
+#logoMini{width:74px;border-radius:24px;margin:0 auto 14px}
+#steps{text-align:left;font-size:16px;line-height:1.45;margin:18px 0}#steps ol{padding-left:24px}#steps li{margin-bottom:10px}#steps p{font:inherit;text-align:left}
+dialog button:not(#closeSheet){width:100%;font-size:19px;min-height:50px;margin:3px 0 12px}
+#manual{width:100%;font-size:16px;user-select:text;-webkit-user-select:text;padding:10px;border-radius:12px;border:2px solid #0a9fde}
+#msg{position:fixed;max-width:92vw;width:max-content;padding:13px 22px;bottom:8%;left:50%;transform:translateX(-50%);background:#064b7d;color:white;border-radius:22px;z-index:100}
+#dialogStatus{font-size:15px;margin-top:5px}
+.goInstall{font-size:1.08rem;padding:.48rem .79rem;min-height:2.45rem;margin:auto}
+#app .mid{display:flex;justify-content:center}
+@media(min-width:930px){.far{display:block}.sky{background-size:100% 165%;background-position:50% top}.top{left:32px;top:27px}}
+@media(min-width:650px) and (max-width:929px){.sky{background-size:100% 138%;background-position:center top}}
+@media(max-height:720px){.sky{padding-top:52px;padding-bottom:14px}.top{top:10px}.core{gap:9px}.family{padding-top:15px;padding-bottom:12px}.webActions{margin-top:12px;gap:11px}#port .webActions button{min-height:49px;font-size:20px}#note{margin-top:14px}.mascot{width:min(39vh,67vw)}}
+@media(max-width:350px){.family{padding-left:9px;padding-right:9px}.family h2{font-size:18px}.family p{font-size:14px}#note{font-size:13px}.goInstall{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.mascot img{animation:none}}
+/* English welcome and player controls */
+#port .family {padding:16px 21px 15px;max-width:397px}
+.helloRow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:11px}
+.helloRow label{font:640 clamp(22px,6.5vw,28px)/1.15 Fredoka,Nunito,sans-serif;letter-spacing:-.35px}
+#sayName{background:#dbf4ff;color:#047abb;border-radius:50%;width:42px;height:42px;box-shadow:0 2px #a3dcf4}
+.entry{position:relative}
+#nickname{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;appearance:none;-webkit-appearance:none;color:#073964;background:#edfaff;border:2px solid #7bcefa;border-radius:18px;text-align:center;font:570 23px/1.25 Fredoka,Nunito,sans-serif;padding:10px 42px;width:100%;min-height:55px;box-shadow:inset 0 3px 0 #007fbc0d}
+#nickname::placeholder{font-weight:480;color:#477292}
+#nickname:focus{outline:3px solid #ffdd41;outline-offset:2px;border-color:#0585cc}
+#erase{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:42px;font:600 32px Nunito,sans-serif;color:#1d6898}
+#port #tip{font-size:14px;line-height:1.3;font-weight:750;color:#366185;margin-top:9px}
+#port .webActions{margin-top:13px;gap:13px}
+#port #note{margin-top:14px;font-size:14px}
+#port .core{gap:clamp(10px,1.8vh,20px)}
+#port .mascot{width:min(67vw,34vh,315px)}
+#port .sky{padding-top:max(60px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+[data-packaged] #port .sky{padding-top:18px}
+[data-packaged] #port .mascot{width:min(73vw,39vh,355px)}
+#port .webActions button:disabled{opacity:.75}
+.profileButton{min-width:0;max-width:100%;font-size:1.02rem;height:2.7rem;padding:0 .68rem;gap:.34rem;background:#eafaff;border:.12rem solid white;box-shadow:0 .2rem #087bbb;border-radius:2rem;color:#00568f;text-shadow:none}
+.profileButton span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.profileButton .ic{width:1.22rem;min-width:1.22rem}
+#salute{position:absolute;top:10.1%;z-index:2;min-width:63%;max-width:94%;padding:.35rem 1rem;text-align:center;border-radius:1.5rem;background:#fff;color:#064c85;box-shadow:0 .25rem #0374b0,0 .4rem .7rem #074f8e38;pointer-events:none;animation:pop .4s ease-out}
+#salute strong,#salute span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#salute strong{font-size:1.57rem;line-height:1.1}
+#salute.long strong{font-size:1.16rem}
+#salute span{color:#056ba7;font-size:1.07rem;font-weight:550}
+.sayingHi .logo{visibility:hidden}
+.sayingHi .buddy img{animation-duration:1.6s}
+.old #port .webActions button+button{margin-top:13px}
+.old #sayName{margin-left:12px}
+.old .profileButton .ic{margin-right:.3rem}
+@media(max-height:730px){#port .family{padding:11px 15px}#port .core{gap:9px}#port .mascot{width:min(55vw,27vh)}#port .sky{padding:51px 10px 14px}#port .webActions button{min-height:47px}#port .webActions{gap:10px}.helloRow{margin-bottom:7px}#nickname{min-height:48px;font-size:21px}#port #note{margin-top:11px}}
+@media(max-height:625px){#port .mascot{width:min(50vw,21vh)}#port .wordmark{font-size:40px}#port .sky{padding:51px 10px 12px}#port .core{gap:7px}#port #note{display:none}#port .family{padding:10px 11px 14px}#port .helloRow{margin:0 0 6px}}
+@media(max-height:480px){#port .sky:focus-within .mascot,#port .sky:focus-within .wordmark{display:none}}
+@media(min-aspect-ratio:3/5){#salute{top:11.5%}}
+@media(max-width:340px){.helloRow{gap:5px}.helloRow label{font-size:21px}#port .family{padding-left:10px;padding-right:10px}}
+

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#009aed">
+<meta name="description" content="Explore 32 games in Malay, numbers, English, picture matching and Jawi with Biru the whale. Made for four-year-olds.">
+<meta property="og:title" content="Pulau Pintar">
+<meta property="og:description" content="Come play with Biru! 32 learning games for four-year-olds.">
+<meta property="og:image" content="https://alpha3-ui.github.io/pulau-pintar/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pulau Pintar</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./island.css">
+<link rel="stylesheet" href="./portal.css">
+<link rel="stylesheet" href="./discover.css">
+<link rel="stylesheet" href="./jawi.css">
+<link rel="stylesheet" href="./pages.css">
+<script src="./version.js"></script>
+<script src="./portal.js"></script>
+</head>
+<body class="welcomeWeb">
+<div id="port">
+<div class="sky">
+<div class="top">
+<button id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5M8 13l7 5"/></svg>Share</button>
+<button class="versionCheck" type="button" aria-live="polite" hidden></button>
+</div>
+<div class="far leftbank"><img src="./bm.webp" alt=""></div>
+<div class="far rightbank"><img src="./en.webp" alt=""></div>
+<aside class="phoneCard"><img src="./phone.svg" alt="QR code to open Pulau Pintar on your phone"><strong>Play on your phone</strong><p>Scan with your camera</p></aside>
+<div class="core">
+<h1 class="wordmark"><b data-copy="Pulau">Pulau</b> <b data-copy="Pintar">Pintar</b></h1>
+<div class="mascot"><i></i><i></i><i></i><img src="./whale.webp" alt="Biru the whale"></div>
+<form class="family" id="startForm" autocomplete="off">
+ <div class="helloRow"><label for="nickname">What’s your name?</label>
+ <button type="button" id="sayName" aria-label="Hear Biru ask your name"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8M19 4a11 11 0 0 1 0 16"/></svg></button></div>
+ <div class="entry"><input id="nickname" placeholder="Your nickname" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="24" aria-describedby="tip"><button type="button" id="erase" aria-label="Clear name" hidden>×</button></div>
+ <p id="tip">Leave this blank to play as a guest.</p>
+ <div class="webActions">
+ <button id="go" type="submit"><svg viewBox="0 0 24 24" class="playTriangle" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><span>Let's play!</span></button>
+ <button id="install" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2M9 10l2.2 2.2 4-4"/></svg>Install app</button>
+ </div>
+ <div id="note" role="status">Your name stays on this device.</div>
+</form>
+
+</div>
+</div>
+</div>
+<main id="app" hidden></main>
+<dialog id="assist" aria-labelledby="assistTitle"><button id="closeSheet" aria-label="Close" type="button">×</button><img id="logoMini" src="./icon-192.png" alt=""><h2 id="assistTitle">Install Pulau Pintar</h2>
+<div id="steps"></div>
+<button id="promptBtn" hidden type="button">Install now</button>
+<button id="copy" type="button">Copy link</button>
+<input id="manual" type="text" readonly aria-label="Pulau Pintar link" hidden>
+<div id="dialogStatus" role="status"></div></dialog>
+<div role="status" id="msg" hidden></div>
+<noscript>Enable JavaScript to play.</noscript>
+<script src="./voices.js"></script><script src="./content.js"></script><script src="./play.js"></script><script src="./discover.js"></script><script src="./jawi.js"></script><script src="./game.js"></script><script src="./player.js"></script>
+<script src="./updates.js"></script>
+</body></html>
