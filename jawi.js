@@ -33,7 +33,6 @@ const alifLetters=[
  ["ء","Hamzah","hamza"],
  ["ي","Ya","ya"]
 ];
-const alifSources=["Alif_A.wav","Baaudio.wav","Taaudio.wav","Thaaudio.wav","Jeemaudio.wav","Haaudio.wav","Khaaudio.wav","Dalaudio.wav","Dzalaudio.wav","RAAUDIO.wav","ZaiAUDIO.wav","Senaudio.wav","Shenaudio.wav","Sadaudio.wav","Ddadaudio.wav","Ttaaudio.wav","Dddaudio.wav","Aaaudio.wav","Ghaudio.wav","Faaudio.wav","Qafaudio.wav","Kafaudio.wav","Lamudio.wav","Maudio.wav","Naudio.wav","Wawaudio.wav","Haaaudio.wav","Hamza_h.wav","Yaaudio.wav"];
 const alifGroups=[range(4),range(3,4),range(4,7),range(4,11),range(4,15),range(4,19),range(4,23),range(3,27)];
 const alifPaint=['#ff625c','#4ba4ff','#85cf5c','#ffdb32','#fa80ad','#b394ed','#ff9440'];
 const alifInk=['#d83838','#0170c6','#358b1d','#b06600','#db3067','#8150ca','#d95106'];
@@ -157,7 +156,7 @@ function colourGame(){
    q.retried=true;
    b.classList.remove('wobble');void b.offsetWidth;b.classList.add('wobble');
    hint.textContent=t('Cuba cari ','Try finding ')+alifName(picked);
-   chime('try');speak([alifCue(picked)],false);return
+   speak([alifCue(picked)],false);return
   }
   q.painted=true;pos++;
   const s=stat(lesson);s.correct++;if(!q.retried)s.first++;
@@ -165,7 +164,7 @@ function colourGame(){
   state.stats[lesson]=s;save();
   const all=!remaining(q.id);
   if(all)picked=null;
-  render();chime(all?'win':'tap',pos%4);
+  render(); // Keep the spoken letter clear. The reward screen plays its own chime.
   if(pos===n){
    busy=true;hint.innerHTML=star+t('Hebat!','Great job!');
    Promise.race([Promise.all([speak([alifCue(q.id)],false),delay(1180)]),delay(3000)]).then(()=>{if(here===epoch)reward()})

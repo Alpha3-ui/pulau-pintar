@@ -228,10 +228,8 @@ function parents(){
  <p>${t('Disimpan pada telefon ini sahaja. Tiada iklan, akaun atau rakaman suara.','Saved only on this phone. No ads, accounts or voice recording.')}</p>
  <small>Pulau Pintar ${PULAU_VERSION} · Fredoka & Nunito · Noto Emoji · Noto Naskh Arabic</small>
  <details class="audioCredits"><summary>${t('Suara huruf Pulau Alif','Alif Island recordings')}</summary>
- <p>${t('Nama huruf dirakam oleh Ruaa GHAREEB. Klip dipendekkan, ditapis dan dilaraskan kelantangannya. Lam dan Alif digabung untuk لا.','Letter names recorded by Ruaa GHAREEB. Audio trimmed, filtered and levelled. Lam and Alif combined for لا.')}</p>
- <p>${t('Sumber','Sources')} · Wikimedia Commons / Wikiversity · Learn Arabic (Language Of Quran)/Alphabets · amalkit.com/arabic-alphabet</p>
- <p>CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/</p>
- <small>${t('Rakaman asal di commons.wikimedia.org/wiki/File:','Originals at commons.wikimedia.org/wiki/File:')}<br>${alifSources.join(' · ')}</small></details></section>`)
+ <p>${t('30 sebutan ini menggunakan rakaman yang dikongsi oleh keluarga. Bunyi latar dikurangkan dan kelantangan diselaraskan untuk setiap huruf.','These 30 letter names use a family recording. Background noise was reduced and the volume was adjusted for each letter.')}</p>
+ <p>${t('Ketuk huruf untuk mendengar semula atau pilih Dengar semua pada carta.','Tap a letter to hear it again or choose Play all on the chart.')}</p></details></section>`)
 }
 function appBack(){
  if(scene==='welcome')return false;
@@ -254,7 +252,7 @@ app.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  const act=b.dataset.a,v=b.dataset.v,i=+v;
  if(busy&&!['sound','home','back'].includes(act))return;
- if(!['count','choose','sound','repeat','repeatSlide','introRepeat','hello'].includes(act))chime();
+ if(!(isle===4&&scene==='intro'&&(act==='next'||act==='previous'))&&!['count','choose','sound','repeat','repeatSlide','introRepeat','hello'].includes(act))chime();
  switch(act){
  case 'alifChart':alifChart();break;
  case 'launch':openLaunch();break;
@@ -269,7 +267,7 @@ app.addEventListener('click',ev=>{
  case 'learn':learn(i);break;
  case 'level':learn(6,!!i);break;
  case 'next':case 'previous':slide=(slide+(act==='next'?1:-1)+examples.length)%examples.length;present();break;
- case 'repeatSlide':case 'introRepeat':if(!state.sound){state.sound=true;save();$('.speaker').innerHTML=icon('sound')}present(slide===0);break;
+ case 'repeatSlide':case 'introRepeat':if(!state.sound){state.sound=true;save();$('.speaker').innerHTML=icon('sound')}present(slide===0&&isle!==4);break;
  case 'play':play();break;
  case 'repeat':if(!state.sound){state.sound=true;save();$('.speaker').innerHTML=icon('sound')}speak(lastClips);break;
  case 'restartTrace':if(lesson===21)playDiscovery();else traceGame(current.x);break;
