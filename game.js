@@ -53,15 +53,17 @@ function home(greet=false){
 function menu(i){
  isle=i;review=false;
  if(i===4)return alifMenu();
- let buttons=range(6,i*6).map((id,j)=>{
+ let buttons=range(i===2?4:6,i*6).map((id,j)=>{
   let won=stat(id).played>0;
   return btn('learn',`<div class="slot">${draw(cards[id][2])}</div><span>${title(id)}</span><i class="badge ${won?'earned':''}">${won?star:icon('play')}</i>`,'tile tile'+j,'',id)
  }).join('');
- show('menu',header('',back(),starBtn()+speaker())+`<div class="heading">${draw(lands[i])}<h1 data-text="${names()[i]}">${names()[i]}</h1></div><div class="tiles">${buttons}</div>`);
+ if(i===2)buttons+=libraryTile();
+ show('menu',header('',back(),starBtn()+speaker())+`<div class="heading">${draw(lands[i])}<h1 data-text="${names()[i]}">${names()[i]}</h1></div>${i===0?abcEntry():""}<div class="tiles">${buttons}</div>`,i===0?'bmMenu':'');
  speak([i===3?discoveryVoice('land'):sound(i+2,i+2),sound(1,1)])
 }
 function reviewPage(){
  day();
+ state.route=state.route.map((id,i)=>i<state.done?id:newDaily(id,i));save();
  let complete=state.done===9;
  show('route',header(t('Ulang Kaji','Daily Practice'),back(),speaker())+`<section class="panel routePanel">
  <div class="captain">${draw('whale')}</div><h2>${complete?t('Semua selesai!','All done!'):t('Jom belajar!','Let’s play!')}</h2>
@@ -80,6 +82,9 @@ function introVoice(){
  const c=cards[lesson];return subject(lesson)===0?'ms'+c[3]:subject(lesson)===2?'en'+c[3]:sound(c[3],c[4])
 }
 function learn(id,upper=false){
+ if(id===16||id===17)id=newDaily(id,nextReview);
+ if(isStory(id))return openBook(id-32);
+ if(id===35)return alphabet(true);
  lesson=id;isle=subject(id);high=upper;
  if(isle===4){
   examples=alifGroups[id-24];
@@ -129,6 +134,7 @@ function answers(){
  return current.options.map((o,i)=>btn('choose',o.html,'answer',o.label,i)).join('')
 }
 function play(){
+ if(isStory(lesson))return storyQuestion();
  if(isle===4)return colourGame();
  if(lesson>=18)return playDiscovery();
  current=questions[pos];failed=false;counted=0;const q=current;
@@ -160,11 +166,11 @@ function countObject(b){
 function choose(i){
  if(busy||!current||current.trace||(current.count&&counted<current.x))return;
  const b=document.querySelectorAll('.answer')[i];if(!b)return;
- if(current.options[i].v===current.ans){b.classList.add('right');success()}
+ if(current.options[i].v===current.ans){b.classList.add('right');if(isStory(lesson))revealScene();success()}
  else{
   failed=true;chime('try');b.classList.add('again');
   $('.guideText').textContent=t('Cuba lagi ya!','Try again!');
-  speak([sound(9,9),...lastClips],false);
+  speak([isStory(lesson)?'book_again':sound(9,9),...lastClips],false);
   setTimeout(()=>b.classList.remove('again'),520)
  }
 }
@@ -195,11 +201,12 @@ function reward(){
  <section class="panel prize"><div class="bigstar">${star}</div><h2>${t('Hebat!','Well done!')}</h2><b>+1 ${t('bintang','star')}</b>
  <div class="sticker popin">${draw(currentBadge)}</div><h3>${title(lesson)}</h3><p>${review?state.done+' / 9 '+t('selesai','complete'):t('Pelekat dalam album','Sticker in your album')}</p></section>
  <div class="lower">${homeBtn()}${go(review?'continue':'again',text,review?'play':'repeat')}</div>`);
- chime('star');speak([420,sound(11,11)])
+ chime('star');speak([420,isStory(lesson)?'book_win':sound(11,11)])
 }
 function album(){
+ const gallery=lands.flatMap((_,i)=>lessonIds(i));
  returnPage=scene;
- show('album',header(t('Album bintang','Star album'))+`<section class="panel collection"><div class="total">${star} ${state.stars}</div><p>${stickers.filter((v,i)=>stat(i).played).length} / ${stickers.length} ${t('pelekat','stickers')}</p><div class="stickers">${stickers.map((s,i)=>btn('sticker',draw(s)+(stat(i).played?'<b>'+stat(i).played+'</b>':''),'disc '+(stat(i).played?'won':''),title(i),i)).join('')}</div><h3 id="tag">${t('Sentuh pelekat','Tap a sticker')}</h3></section>`);
+ show('album',header(t('Album bintang','Star album'))+`<section class="panel collection"><div class="total">${star} ${state.stars}</div><p>${gallery.filter(i=>stat(i).played).length} / ${gallery.length} ${t('pelekat','stickers')}</p><div class="stickers">${gallery.map(i=>btn('sticker',draw(stickers[i])+(stat(i).played?'<b>'+stat(i).played+'</b>':''),'disc '+(stat(i).played?'won':''),title(i),i)).join('')}</div><h3 id="tag">${t('Sentuh pelekat','Tap a sticker')}</h3></section>`);
  speak([sound(101,25)])
 }
 function gate(){
@@ -219,9 +226,9 @@ function parents(){
  <h2>${t('Kemajuan hari ini','Today’s progress')}</h2><p>${completed} ${t('permainan siap','games finished')} · ${t('Ulang kaji','Daily')} ${state.done}/9</p>
  <h2>${t('Semua sesi','All sessions')}</h2><p>${t('Bintang menunjukkan permainan siap. Rekod cubaan pertama merangkumi soalan pilihan yang sudah dijawab.','Stars count finished games. First tries include completed choice questions.')}</p>
  ${lands.map((k,i)=>{
- let ss=range(i===4?8:6,i*6).map(stat),scored=ss.filter((v,j)=>!(i<2&&j===5)&&!(i===3&&j===3));
+ const ids=lessonIds(i),ss=ids.map(stat),scored=ss.filter((v,j)=>![5,11,21].includes(ids[j]));
  let first=scored.reduce((a,b)=>a+b.first,0),total=scored.reduce((a,b)=>a+b.correct,0);
- return `<details><summary>${names()[i]}　★ ${ss.reduce((a,b)=>a+b.played,0)}</summary><p>${t('Betul kali pertama','First try')}　${first} / ${total}</p>${ss.map((s,j)=>`<div class="lineitem">${title(i*6+j)} <b>★ ${s.played}</b></div>`).join('')}</details>`
+ return `<details><summary>${names()[i]}　★ ${ss.reduce((a,b)=>a+b.played,0)}</summary><p>${t('Betul kali pertama','First try')}　${first} / ${total}</p>${ss.map((s,j)=>`<div class="lineitem">${title(ids[j])} <b>★ ${s.played}</b></div>`).join('')}</details>`
  }).join('')}
  <h2>${t('Pemerhatian anda','Your checklist')}</h2><p>${t('Tanda sendiri selepas melihat anak mencuba.','Tick what you have seen your child do.')}</p>
  ${skills.map((v,i)=>btn('observe','<i>'+(state.observed[i]?icon('tick'):'')+'</i>'+v,'observe','',i)).join('')}
@@ -232,6 +239,10 @@ function parents(){
  <p>${t('Ketuk huruf untuk mendengar semula atau pilih Dengar semua pada carta.','Tap a letter to hear it again or choose Play all on the chart.')}</p></details></section>`)
 }
 function appBack(){
+ if(scene==='abcQuiz'||scene==='abcWin'){alphabet();return true}
+ if(scene==='reader'||(isStory(lesson)&&['playing','reward'].includes(scene))){
+   if(review)reviewPage();else library();return true
+ }
  if(scene==='welcome')return false;
  if(scene==='map'){backToName();return true}
  if(scene==='chart'){menu(4);return true}
@@ -252,7 +263,9 @@ app.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  const act=b.dataset.a,v=b.dataset.v,i=+v;
  if(busy&&!['sound','home','back'].includes(act))return;
- if(!(isle===4&&scene==='intro'&&(act==='next'||act==='previous'))&&!['count','choose','sound','repeat','repeatSlide','introRepeat','hello'].includes(act))chime();
+ if(!(isle===4&&scene==='intro'&&(act==='next'||act==='previous'))&&!['count','choose','sound','repeat','repeatSlide','introRepeat','hello','abcPick','abcAnswer','abcReplay','abcAll','abcNext','abcPrev','abcHear','readAgain','readAuto','readNext','readPrev','readGo','readClue'].includes(act))chime();
+ if(act==='alphabet'||(act||'').startsWith('abc')){abcAction(act,b,i);return}
+ if(act==='library'||act==='openBook'||(act||'').startsWith('read')){storyAction(act,i);return}
  switch(act){
  case 'alifChart':alifChart();break;
  case 'launch':openLaunch();break;
@@ -263,6 +276,8 @@ app.addEventListener('click',ev=>{
  case 'island':menu(i);break;
  case 'sound':state.sound=!state.sound;save();silence();
  if(scene==='chart')stopRecital();
+ if(scene==='alphabet'){abcStop();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound)speak(abcClips(letterAt));break}
+ if(scene==='reader'){stopReading();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){autoRead=true;readSentence()}break}
  if(scene==='parents')parents();else{b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){chime();if(scene==='intro')present();else if(scene==='map')announce();else speak(lastClips.length?lastClips:[sound(111,26)])}}break;
  case 'learn':learn(i);break;
  case 'level':learn(6,!!i);break;

@@ -24,7 +24,7 @@ const cards=[
  ['Bayang-bayang','Shadows','dk11']
 ];
 const title=id=>t(cards[id][0],cards[id][1]);
-const subject=id=>id>=24?4:Math.floor(id/6);
+const subject=id=>id===35?0:isStory(id)?2:id>=24?4:Math.floor(id/6);
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start);
@@ -57,6 +57,8 @@ function shape(k,color){
  return `<svg class="img tile-shape" viewBox="0 0 100 100" style="color:${color||['#10b8fa','#ffab21','#fa677c','#36c97d','#ffcf09','#ec61a5'][shapes.indexOf(k)]}" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">${p[k]}</svg>`
 }
 function draw(k){
+ if(k==='abcBadge')return '<b class="abcBadge">A<em>b</em></b>';
+ if(typeof k==='string'&&k.startsWith('book_'))return pictureBook.symbol(k.slice(5));
  if(/^jewel[0-7]$/.test(k))return alifBadge(+k.slice(5));
  if(/^d[kzp]\d+$/.test(k))return `<img class="img sprite" alt="" src="${cardArt[k]}" draggable="false">`;
  if(shapes.includes(k))return shape(k);

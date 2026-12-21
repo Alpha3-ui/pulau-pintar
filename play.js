@@ -25,7 +25,7 @@ async function speak(arr,remember=true){
  const mine=serial;
  if(!state.sound||muted||!arr.length)return;
  app.classList.add('talking');
- for(let name of arr){
+ for(let name of malaySequence(arr)){
   if(mine!==serial||muted)break;
   if(typeof name==='number'){await delay(name);continue}
   try{
@@ -33,7 +33,7 @@ async function speak(arr,remember=true){
    if(mine!==serial||muted)break;
    const a=audioContext(),src=a.createBufferSource();active=src;
    src.buffer=data;src.connect(a.destination);
-   await new Promise(done=>{src.onended=done;src.start()});
+   await new Promise(done=>{src.onended=done;src.start();if(name.startsWith('book_'))markReading(name,src,a)});
    if(mine===serial)active=null
   }catch(e){console.warn('Audio unavailable',name,String(e))}
  }

@@ -42,7 +42,7 @@ async function askInstall(){
 }
 async function sendURL(onlyCopy=false){
  if(!onlyCopy&&navigator.share){
-  try{await navigator.share({title:'Pulau Pintar',text:'Come play Pulau Pintar! 32 learning games for four-year-olds.',url:appURL()});return}
+  try{await navigator.share({title:'Pulau Pintar',text:'Come play Pulau Pintar! 34 learning games for four-year-olds.',url:appURL()});return}
   catch(e){if(e.name==='AbortError')return}
  }
  try{await navigator.clipboard.writeText(appURL());showNotice('Link copied.')}
