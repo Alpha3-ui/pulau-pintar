@@ -53,7 +53,7 @@ function home(greet=false){
 function menu(i){
  isle=i;review=false;
  if(i===4)return alifMenu();
- let buttons=range(i===2?4:6,i*6).map((id,j)=>{
+ let buttons=(i===0?[0,1,2,3,36,37]:range(i===2?4:6,i*6)).map((id,j)=>{
   let won=stat(id).played>0;
   return btn('learn',`<div class="slot">${draw(cards[id][2])}</div><span>${title(id)}</span><i class="badge ${won?'earned':''}">${won?star:icon('play')}</i>`,'tile tile'+j,'',id)
  }).join('');
@@ -82,7 +82,8 @@ function introVoice(){
  const c=cards[lesson];return subject(lesson)===0?'ms'+c[3]:subject(lesson)===2?'en'+c[3]:sound(c[3],c[4])
 }
 function learn(id,upper=false){
- if(id===16||id===17)id=newDaily(id,nextReview);
+ id=newDaily(id,nextReview);
+ if([12,36,37].includes(id))return workbook.open(id);
  if(isStory(id))return openBook(id-32);
  if(id===35)return alphabet(true);
  lesson=id;isle=subject(id);high=upper;
@@ -108,7 +109,7 @@ function learn(id,upper=false){
  show('intro',header(title(id),back(),homeBtn())+`<div class="subline"><span>${review?(nextReview+1)+' / 9 · ':''}${t('Kenal','Learn')}</span>${id===6&&!review?[0,1].map(i=>btn('level',i?'11–20':'1–10','mode '+(high===!!i?'selected':''),'',i)).join(''):''}${speaker()}</div>
  <section class="panel example"><div id="slide"></div>
  <div class="pager">${circle('previous','left',t('Sebelum','Previous'))}<div class="pages"></div>${circle('next','arrow',t('Seterusnya','Next'))}</div></section>
- <div class="lower">${circle('introRepeat','sound',t('Dengar semula','Listen again'),'listen')}${go('play',t('Main','Play'))}</div>`);
+ <div class="lower${id===0&&!review?" wsLower":""}">${id===0&&!review?workbook.link("wsVowel"):""}${circle('introRepeat','sound',t('Dengar semula','Listen again'),'listen')}${go('play',t('Main','Play'))}</div>`);
  present(true)
 }
 async function present(start=false){
@@ -234,11 +235,12 @@ function parents(){
  ${skills.map((v,i)=>btn('observe','<i>'+(state.observed[i]?icon('tick'):'')+'</i>'+v,'observe','',i)).join('')}
  <p>${t('Disimpan pada telefon ini sahaja. Tiada iklan, akaun atau rakaman suara.','Saved only on this phone. No ads, accounts or voice recording.')}</p>
  <small>Pulau Pintar ${PULAU_VERSION} · Fredoka & Nunito · Noto Emoji · Noto Naskh Arabic</small>
- <details class="audioCredits"><summary>${t('Suara huruf Pulau Alif','Alif Island recordings')}</summary>
+ <details class="audioCredits"><summary>${t("Rakaman haiwan","Animal recordings")}</summary><p style="overflow-wrap:anywhere">Animal recordings from Wikimedia Commons. Clips trimmed, filtered, levelled and encoded to MP3. Each adapted recording retains the indicated license.</p><p style="overflow-wrap:anywhere">Cat — Jeanot — https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus.ogg — CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/</p><p style="overflow-wrap:anywhere">Cow — Secretlondon — https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg — CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</p><p style="overflow-wrap:anywhere">Bird — QWerk — https://commons.wikimedia.org/wiki/File:House_Sparrows_chirping.ogg — CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</p><p style="overflow-wrap:anywhere">Dog — Amada44 — https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg — CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</p><p style="overflow-wrap:anywhere">Duck — Jonathon Jongsma (xeno-canto XC62258) — https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg — CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</p></details><details class="audioCredits"><summary>${t('Suara huruf Pulau Alif','Alif Island recordings')}</summary>
  <p>${t('30 sebutan ini menggunakan rakaman yang dikongsi oleh keluarga. Bunyi latar dikurangkan dan kelantangan diselaraskan untuk setiap huruf.','These 30 letter names use a family recording. Background noise was reduced and the volume was adjusted for each letter.')}</p>
  <p>${t('Ketuk huruf untuk mendengar semula atau pilih Dengar semua pada carta.','Tap a letter to hear it again or choose Play all on the chart.')}</p></details></section>`)
 }
 function appBack(){
+ if(scene==='sheet'){workbook.back();return true}
  if(scene==='abcQuiz'||scene==='abcWin'){alphabet();return true}
  if(scene==='reader'||(isStory(lesson)&&['playing','reward'].includes(scene))){
    if(review)reviewPage();else library();return true
@@ -263,6 +265,7 @@ app.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  const act=b.dataset.a,v=b.dataset.v,i=+v;
  if(busy&&!['sound','home','back'].includes(act))return;
+ if(act?.startsWith('ws')){workbook.action(act,b,v);return}
  if(!(isle===4&&scene==='intro'&&(act==='next'||act==='previous'))&&!['count','choose','sound','repeat','repeatSlide','introRepeat','hello','abcPick','abcAnswer','abcReplay','abcAll','abcNext','abcPrev','abcHear','readAgain','readAuto','readNext','readPrev','readGo','readClue'].includes(act))chime();
  if(act==='alphabet'||(act||'').startsWith('abc')){abcAction(act,b,i);return}
  if(act==='library'||act==='openBook'||(act||'').startsWith('read')){storyAction(act,i);return}
@@ -276,6 +279,7 @@ app.addEventListener('click',ev=>{
  case 'island':menu(i);break;
  case 'sound':state.sound=!state.sound;save();silence();
  if(scene==='chart')stopRecital();
+ if(scene==='sheet'){b.innerHTML=icon(state.sound?'sound':'mute');workbook.audio();break}
  if(scene==='alphabet'){abcStop();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound)speak(abcClips(letterAt));break}
  if(scene==='reader'){stopReading();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){autoRead=true;readSentence()}break}
  if(scene==='parents')parents();else{b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){chime();if(scene==='intro')present();else if(scene==='map')announce();else speak(lastClips.length?lastClips:[sound(111,26)])}}break;

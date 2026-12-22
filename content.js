@@ -24,7 +24,7 @@ const cards=[
  ['Bayang-bayang','Shadows','dk11']
 ];
 const title=id=>t(cards[id][0],cards[id][1]);
-const subject=id=>id===35?0:isStory(id)?2:id>=24?4:Math.floor(id/6);
+const subject=id=>id>=35?0:isStory(id)?2:id>=24?4:Math.floor(id/6);
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start);

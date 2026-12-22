@@ -482,7 +482,7 @@ function alphabet(first=false){
  btn('abcReplay','','abcShow')+circle('abcNext','arrow',t('Seterusnya','Next'))+
  '</div><div class="abcHelp">'+icon('sound')+t('Sentuh gambar untuk dengar lagi','Tap the picture to listen again')+'</div></section>'+
  '<section class="abcGrid">'+keys+btn('abcAll','','abcAll')+'</section>'+
- '<div class="abcFoot">'+speaker()+go('abcPlay',t('Padankan huruf','Match letters'))+'</div>');
+ '<div class="abcFoot">'+speaker()+workbook.link('wsABC')+go('abcPlay',t('Main','Play'))+'</div>');
  abcShow(first?0:letterAt);abcControl();
  if(first)speak(['abc_intro',260,...abcClips(0)])
 }
@@ -739,10 +739,10 @@ const pictureBook=(()=>{
 // The new stories and ABC have independent records, even after an upgrade.
 const isStory=id=>id>=32&&id<=34;
 const bookIDs=[32,33,34];
-const newDaily=(id,i)=>id===16||id===17?32+(i+Math.floor(Date.now()/518400000)+(id-16))%3:id;
+const newDaily=(id,i)=>id===4?36:id===5?37:id===16||id===17?32+(i+Math.floor(Date.now()/518400000)+(id-16))%3:id;
 function lessonIds(i){
  if(i===2)return [12,13,14,15,...bookIDs,...[16,17].filter(x=>stat(x).played)];
- if(i===0)return [35,0,1,2,3,4,5];
+ if(i===0)return [35,0,1,2,3,36,37,...[4,5].filter(x=>stat(x).played)];
  return range(i===4?8:6,i*6)
 }
 for(const [i,storyBook] of stories.entries()){
@@ -835,7 +835,7 @@ async function readSentence(){
  const start=performance.now();
  await speak([narrateKey('s',bookPage)]);
  if(mine!==readingSession||where!==epoch||!autoRead)return;
- await delay(Math.max(3700-(performance.now()-start),1450));
+ await delay(Math.max(5300-(performance.now()-start),2400));
  if(mine!==readingSession||where!==epoch||muted||!autoRead)return;
  if(last){
   autoRead=false;rbButtons();
@@ -883,3 +883,457 @@ function storyAction(act,value){
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scene==='reader')stopReading()});
+
+Object.assign(storyTimes,{"bear_s0": [0, 285, 469, 598], "bear_s1": [0, 242, 610, 923], "bear_s2": [0, 212, 562, 929, 1444], "bear_s3": [0, 202, 569, 955, 1194], "bear_s4": [0, 206, 555, 1088, 1254, 1566], "bear_s5": [0, 199, 603, 1081, 1247, 1375], "whale_s0": [0, 291, 500, 651, 1125], "whale_s1": [0, 261, 507, 697, 1625, 2288, 2534], "whale_s2": [0, 243, 736, 944, 1152], "whale_s3": [0, 231, 515, 628, 1613, 2295], "whale_s4": [0, 270, 857, 1085, 1501, 1747], "whale_s5": [0, 262, 679, 1361, 2611, 3084], "whale_s6": [0, 386, 992, 1163, 1863], "cat_s0": [0, 181, 685, 1151, 1338, 1431], "cat_s1": [0, 187, 709, 1064, 1176], "cat_s2": [0, 183, 668, 1135, 1340, 1545], "cat_s3": [0, 159, 626, 962, 1073], "cat_s4": [0, 184, 631, 930, 1061, 1564, 1751, 1900], "cat_s5": [0, 178, 626, 775, 943, 1391, 1876, 2044, 2193], "cat_s6": [0, 173, 527, 957, 1162], "cat_s7": [0, 237]});
+const wsVocab=[["a", "apple", "epal"], ["b", "ball", "bola"], ["c", "cat", "kucing"], ["d", "dog", "anjing"], ["e", "egg", "egg"], ["f", "fish", "ikan"], ["g", "goat", "goat"], ["h", "hat", "hat"], ["i", "insect", "bee"], ["j", "jam", "jam"], ["k", "key", "key"], ["l", "lion", "singa"], ["m", "moon", "moon"], ["n", "nest", "nest"], ["o", "octopus", "octopus"], ["p", "pig", "pig"], ["q", "queen", "queen"], ["r", "rabbit", "rabbit"], ["s", "sun", "sun"], ["t", "tree", "tree"], ["u", "umbrella", "payung"], ["v", "van", "van"], ["w", "water", "water"], ["x", "box", "box"], ["y", "yellow", "yellow"], ["z", "zebra", "zebra"]];
+// Same centre-line guides as the number and vowel exercises. One path per stroke.
+Object.assign(tracePaths,{
+ B:['M52 32V169','M52 32H100C167 32 167 96 100 96H52','M52 96H102C176 96 176 169 102 169H52'],
+ b:['M59 30V169','M59 101C78 63 143 69 143 123S80 184 59 146'],
+ C:['M151 53C115 8 43 28 43 100S115 192 151 147'],c:['M136 90C108 60 57 79 57 124S110 185 138 154'],
+ D:['M53 32V169','M53 32H88C179 32 179 169 88 169H53'],d:['M141 30V169','M141 101C122 63 57 69 57 123S120 184 141 146'],
+ F:['M55 33V169','M55 33H148','M55 100H129'],f:['M134 37Q95 21 95 66V169','M62 82H131'],
+ G:['M151 56C108 8 39 37 39 100S112 190 155 148V105H105'],
+ g:['M138 96C114 59 58 71 58 121S115 180 138 147','M138 76V167Q135 221 68 196'],
+ H:['M48 32V169','M152 32V169','M48 102H152'],h:['M59 30V169','M59 112C68 66 139 61 139 111V169'],
+ J:['M141 32V123C141 186 52 186 52 132','M85 32H141'],j:['M110 80V174Q110 213 73 202','M110 39v1'],
+ K:['M53 32V169','M150 32L54 113','M93 81L151 169'],k:['M59 30V169','M133 76L59 135','M90 111L141 169'],
+ L:['M60 32V169H150'],l:['M100 32V169'],
+ M:['M35 169V32L100 128L165 32V169'],m:['M35 78V169','M35 108C44 65 100 65 100 110V169','M100 108C109 65 165 65 165 110V169'],
+ N:['M47 169V32L153 169V32'],n:['M59 78V169','M59 112C68 66 139 61 139 111V169'],
+ P:['M55 32V169','M55 32H108C172 32 172 107 108 107H55'],p:['M59 78V205','M59 101C78 63 143 69 143 123S80 184 59 146'],
+ Q:[tracePaths.O[0],'M113 131L157 177'],q:['M141 96C122 63 57 69 57 123S120 184 141 146','M141 78V205'],
+ R:['M55 32V169','M55 32H108C172 32 172 103 108 103H55','M98 103L154 169'],
+ r:['M73 78V169','M73 122Q88 72 136 79'],
+ S:['M143 52C104 6 13 51 63 89C90 111 153 94 151 137S71 182 48 149'],
+ s:['M134 89C101 61 40 88 78 113C96 125 144 118 137 149S77 174 61 156'],
+ T:['M38 32H162','M100 32V169'],t:['M91 46V145Q91 178 131 164','M59 86H130'],
+ V:['M39 32L100 169L161 32'],v:['M56 78L100 169L144 78'],
+ W:['M23 32L60 169L100 66L140 169L177 32'],w:['M32 78L64 169L100 94L136 169L168 78'],
+ X:['M47 32L153 169','M153 32L47 169'],x:['M60 78L140 169','M140 78L60 169'],
+ Y:['M43 32L100 103L157 32','M100 103V169'],y:['M55 78L100 164','M144 78L81 205'],
+ Z:['M48 32H152L48 169H152'],z:['M60 78H140L60 169H140']
+});
+// A path can be continued from its last point after lifting a finger.
+function wsGuide(svg,strokes,done,tolerance=15){
+ const tags=strokes.map((d,i)=>`<path class="wsTrack" d="${d}"/><path class="wsDash" d="${d}"/><path class="wsInk" d="${d}"/>`).join('');
+ svg.insertAdjacentHTML('beforeend',tags+'<circle class="wsTip" r="8"/>');
+ const guide=svg.querySelector('.wsTip');
+ const routes=Array.from(svg.querySelectorAll('.wsInk'),el=>{
+  const len=el.getTotalLength();el.style.strokeDasharray=len+' '+(len+2);el.style.strokeDashoffset=len;
+  return {el,len}
+ });
+ let stroke=0,distance=0,pointer=null;
+ const tip=()=>{const p=routes[stroke].el.getPointAtLength(distance);guide.setAttribute('cx',p.x);guide.setAttribute('cy',p.y)};
+ tip();
+ function follow(e){
+  if(busy||stroke>=routes.length||!svg.isConnected)return;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const {el,len}=routes[stroke];
+  let best=tolerance,at=-1;
+  const limit=Math.min(len,distance+tolerance*2.45);
+  for(let s=distance;s<=limit;s+=1.5){
+   const dot=el.getPointAtLength(s),d=Math.hypot(dot.x-p.x,dot.y-p.y);
+   if(d<best){best=d;at=s}
+  }
+  if(at<0)return;
+  distance=at;el.style.strokeDashoffset=len-distance;
+  if(len-distance<Math.min(9,len*.24+1)){
+   el.style.strokeDashoffset=0;distance=0;
+   if(++stroke===routes.length){guide.remove();done();return}
+  }
+  tip()
+ }
+ svg.onpointerdown=e=>{
+  if(pointer!==null||!e.isPrimary)return;
+  pointer=e.pointerId;svg.setPointerCapture(pointer);follow(e)
+ };
+ svg.onpointermove=e=>{if(e.pointerId===pointer)follow(e)};
+ svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=e=>{if(e.pointerId===pointer)pointer=null}
+}
+for(const [i,w,n] of [[2,'cawan',25],[5,'feri',26],[6,'gajah',27],[12,'mata',28]]){
+ abcList[i]=[abcLabel(i),w,w,'ws_parts'+n]
+}
+cards.push(['Maze Huruf','Letter Maze','rabbit'],['Anggota badan','Body Parts','kepala']);
+stickers.push('carrot','teddy');
+const workbook=(()=>{
+ const abc='abcdefghijklmnopqrstuvwxyz',vowels='aiueo';
+ const colours=['#ff7778','#56c6ff','#8ddd6e','#ffd544','#c797f6'];
+ const wsWord=c=>'abc_'+c.toUpperCase();
+ const idFor=k=>({wsABC:35,wsVowel:0}[k]);
+ const actionMap={};
+ const ws={};
+ const link=k=>btn(k,draw('pencil')+t('Latihan','Worksheets'),'wsLink');
+ function page(head,tip,body,clips,progress='',reset=false,kind=''){
+  ws.clips=clips;
+  show('sheet',header(head)+`<section class="wsPaper ${kind}"><div class="wsTitle">${tip}</div>${body}</section><div class="wsFoot">${speaker()}${btn('wsHear',icon('sound')+t('Ulang','Replay'),'wsListen')}<strong>${progress}</strong>${reset?circle('wsReset','repeat',t('Mula semula','Restart')):''}</div>`);
+  speak(clips)
+ }
+ function finish(clips=[],wait=770,then=reward){
+  if(busy||scene!=='sheet')return;
+  busy=true;const at=epoch;
+  chime('win');speak(clips,false);
+  timer=setTimeout(()=>{if(epoch===at){busy=false;then()}},wait)
+ }
+ function score(skill){
+  const s=stat(lesson);s.correct++;if(!ws.failed)s.first++;
+  if(!s.skills.includes(skill))s.skills.push(skill);
+  state.stats[lesson]=s;save();ws.failed=false
+ }
+ function retry(b,clips=[]){
+  ws.failed=true;chime('try');b.classList.add('wsTry');
+  setTimeout(()=>b.classList.remove('wsTry'),450);
+  if(clips.length)speak(clips,false)
+ }
+ function open(id){
+  lesson=id;isle=subject(id);high=false;
+  if(id===12)return wsSounds.start();
+  if(review)return start(id===36?'trail':'bodyQuiz');
+  hub()
+ }
+ function hub(){
+  ws.mode='hub';
+  const entries={
+   35:[['match','A ↔ a','Padankan huruf','Match letters'],['trace','✎','Jejak A–Z','Trace A–Z'],['roads','A 〰 a','Laluan huruf','Letter paths']],
+   0:[['trace','✎','Jejak vokal','Trace vowels'],['find','ⓐ','Bulatkan vokal','Circle vowels'],['paint','palette','Warna vokal','Colour vowels']],
+   36:[['trail','rabbit','Arnab cari lobak','Rabbit maze'],['roads','A 〰 a','Laluan huruf','Letter paths']],
+   37:[['myBody','kepala','Kenal dan tulis','Look and trace'],['bodyQuiz','tangan','Mana satu?','Find the part'],['senses','mata','Padankan deria','Match senses'],['senseTrail','flower','Laluan deria','Sense paths']]
+  }[lesson];
+  const [art,key]=({35:['abcBadge','ws_abc0'],0:['Aa','ws_abc1'],36:['carrot','ws_abc5'],37:['teddy','ws_train0']})[lesson];
+  const list=entries.map(([k,image,ms,en],i)=>btn('wsStart',`<b style="background:${colours[(i+1)%5]}45">${/^[a-z]+$/.test(image)?draw(image):image}</b><span>${t(ms,en)}</span>${icon('play')}`,'wsRow','',k)).join('');
+  page(title(lesson),t('Pilih latihan','Choose a worksheet'),'<div class="wsHero">'+draw(art)+'</div><div class="wsRows">'+list+'</div>',[key])
+ }
+ function start(mode){
+  ws.mode=mode;ws.failed=false;ws.step=0;
+  if(mode==='trace')return pickTrace();
+  if(mode==='match'||mode==='roads'){
+   return chooseSet()
+  }
+  if(mode==='trail')return wsBoard.trail();
+  if(mode==='find')return wsBoard.find();
+  if(mode==='paint')return wsBoard.paint();
+  if(mode==='myBody'||mode==='bodyQuiz')return wsBody.start(mode);
+  if(mode==='senses')return wsBoard.match();
+  if(mode==='senseTrail')return wsBody.sensePath()
+ }
+ const sets=['abcde','fghij','klmn','opqr','stuv','wxyz'];
+ function chooseSet(){
+  const road=ws.mode==='roads';
+  page(title(lesson),t('Pilih kumpulan huruf','Choose a group'),'<div class="wsSets">'+sets.map((s,i)=>btn('wsSet','<b>'+s[0].toUpperCase()+' – '+s.at(-1).toUpperCase()+'</b><small>'+s.split('').join(' ')+'</small>','wsSet','',i)).join('')+'</div>',[road?'ws_abc6':'ws_abc0'])
+ }
+ function pickTrace(){
+  ws.mode='trace';ws.list=lesson===0?vowels:abc;
+  page(title(lesson),t('Pilih huruf untuk dijejak','Pick a letter to trace'),`<div class="wsKeys ${lesson===0?'wsVowels':''}">${[...ws.list].map((c,i)=>btn('wsTrace',c.toUpperCase()+c,'abcKey colour'+i%4,'',c)).join('')}</div>`,['ws_abc1'])
+ }
+ function trace(word,cursor=0,part=false){
+  ws.mode=part?'bodyWrite':'writing';
+  const c=word[cursor],cue=part?wsBody.voice(word):wsWord(c);
+  const letters=[...word].map((l,j)=>`<b class="${j===cursor?'here':j<cursor?'done':''}">${l}</b>`).join('');
+  const body=`<div class="wsSpelling">${part?wsBody.pic(word):''}${letters}</div><svg class="wsTrace" viewBox="-5 0 210 225" aria-label="${c}"><path d="M5 32H195M5 78H195M5 170H195" fill="none" stroke="#b8e0ef" stroke-dasharray="5 4"/></svg>`;
+  const redraw=()=>trace(word,cursor,part);
+  ws.reset=redraw;
+  page(title(lesson),t('Ikut titik kuning','Follow the yellow dot'),body,cursor?[wsWord(c)]:[part?'ws_train3':'ws_abc1',200,cue],(cursor+1)+' / '+word.length,true);
+  wsGuide($('.wsTrace'),tracePaths[c],()=>{
+   const last=cursor===word.length-1;
+   $('.wsSpelling .here').className='done';
+   finish(last?[cue]:[],last?1100:450,last?reward:()=>trace(word,cursor+1,part))
+  },19)
+ }
+ function roads(){
+  const letters=ws.group;
+  const paths=['M8 48 C20 -4 61 6 57 47 S102 94 110 45 S155 1 160 48 S209 94 224 48','M8 48 Q22 96 49 50 T99 48 T149 48 T199 48 Q215 74 224 48','M8 48 H30 C54 48 29 12 61 12 S72 82 104 82 S122 20 148 20 S161 72 193 72 Q214 72 224 48'];
+  const rows=[...letters].map((c,i)=>`<div class="wsLane" style="--lane:${colours[i]}"><b>${c.toUpperCase()}</b><svg class="wsRoad" viewBox="-5 0 242 96" aria-label="${c}"></svg><b>${c}</b></div>`);
+  ws.reset=roads;
+  page(title(lesson),t('Jejak laluan ke huruf kecil','Trace to the little letters'),'<div class="wsRoads">'+rows.join('')+'</div>',['ws_abc6'],'0 / '+letters.length,true);
+  let n=0;
+  document.querySelectorAll('.wsRoad').forEach((svg,i)=>wsGuide(svg,[paths[i%3]],()=>{
+   svg.parentNode.classList.add('wsDone');
+   $('.wsFoot strong').textContent=++n+' / '+letters.length;
+   if(n===letters.length)finish([wsWord(letters[i])],1050);else speak([wsWord(letters[i])])
+  },21))
+ }
+ function backOut(){
+  if(review)return reviewPage();
+  if(lesson===12)return wsSounds.back();
+  if(ws.mode==='writing')return pickTrace();
+  if(ws.mode==='bodyWrite')return wsBody.explore(ws.focus,false);
+  if(['match','roads'].includes(ws.mode)&&$('.wsSet')===null)return chooseSet();
+  if(ws.mode!=='hub')return hub();
+  if(lesson===35)return alphabet();
+  if(lesson===0)return learn(0);
+  menu(0)
+ }
+ function action(act,b,v){
+  if(idFor(act)!==undefined)return open(idFor(act));
+  if(scene!=='sheet')return;
+  if(act==='wsStart')return start(v);
+  if(act==='wsTrace')return trace(v.toUpperCase()+v);
+  if(act==='wsSet'){ws.group=sets[+v];return ws.mode==='roads'?roads():wsBoard.match()}
+  if(act==='wsReset')return ws.reset();
+  if(act==='wsHear'){abcEnable();return speak(ws.clips)}
+  if(act==='wsWrite')return trace(v,0,true);
+  actionMap[act]?.(b,v)
+ }
+ return {abc,vowels,colours,wsWord,ws,link,page,finish,score,retry,open,back:backOut,action,actionMap,audio(){if(ws.mode==="phonics")wsSounds.stop();if(state.sound)speak(ws.clips)}}
+})();
+const wsBoard=(()=>{
+ const {ws,abc,wsWord,vowels,colours,page,finish,score,retry,actionMap}=workbook;
+ const meter=(n,total)=>$('.wsFoot strong').textContent=n+' / '+total;
+ function match(){
+  const parts=ws.mode==='senses',items=parts?wsBody.senses.map(p=>p[0]):[...ws.group];
+  const right=shuffle(items);
+  if(right.every((x,i)=>x===items[i]))right.push(right.shift());
+  const column=(list,r)=>'<div class="wsCol">'+list.map((v,i)=>{
+   const row=parts?wsBody.senses[items.indexOf(v)]:null;
+   const txt=parts?(r?row[2]:v):(r?v:v.toUpperCase());
+   return btn('wsPair',parts?draw(r?row[1]:v==='kulit'?'tangan':v)+'<small>'+txt+'</small>':txt,'wsTile',txt,(r?'r':'l')+v)
+  }).join('')+'</div>';
+  ws.reset=match;
+  page(title(lesson),parts?t('Padankan deria dengan kegunaannya','Match each sense to its use'):t('Padankan huruf besar dan kecil','Match the big and little letters'),
+  '<div class="wsMatch">'+column(items,false)+'<svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg>'+column(right,true)+'</div>',[parts?'ws_train4':'ws_abc0'],'0 / '+items.length,true);
+  const board=$('.wsMatch'),svg=board.querySelector('svg');
+  let picked=null,completed=0,drag=null,skipClick=null;
+  const point=(b)=>{
+   const r=b.getBoundingClientRect(),area=svg.getBoundingClientRect();
+   return [b.dataset.v[0]==='l'?0:100,(r.top+r.height/2-area.top)*100/area.height]
+  };
+  function line(b,end,ink,temp=false){
+   const [x,y]=point(b);
+   svg.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="${y}" x2="${end[0]}" y2="${end[1]}" stroke="${ink}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" class="${temp?'wsDraft':''}"/>`)
+  }
+  function select(b){
+   if(!b||b.disabled||busy)return;
+   const v=b.dataset.v,c=v.slice(1);
+   if(!picked||picked.dataset.v[0]===v[0]){
+    if(picked)picked.classList.remove('wsOn');
+    picked=b;b.classList.add('wsOn');
+    speak([parts?(v[0]==='l'?wsBody.voice(c):'ws_senses'+items.indexOf(c)):wsWord(c)]);return
+   }
+   if(picked.dataset.v.slice(1)!==c)return retry(b);
+   const ink=['#de4b67','#087fce','#118d73','#9761ca','#e48008'][completed];
+   line(picked,point(b),ink);
+   for(const el of [b,picked]){el.classList.remove('wsOn');el.disabled=true;el.style.borderColor=ink;el.classList.add('wsDone')}
+   picked=null;score(c);meter(++completed,items.length);
+   const prompt=parts?['ws_senses'+items.indexOf(c)]:[wsWord(c)];
+   if(completed===items.length)finish(prompt,parts?2750:1100);else speak(prompt)
+  }
+  board.onpointerdown=e=>{
+   const b=e.target.closest('.wsTile');if(!b||b.disabled||drag||busy)return;
+   skipClick=null;drag={id:e.pointerId,b,x:e.clientX,y:e.clientY};
+   b.setPointerCapture(e.pointerId)
+  };
+  board.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+   if(!drag.active){picked?.classList.remove('wsOn');picked=null;select(drag.b);drag.active=true}
+   svg.querySelector('.wsDraft')?.remove();
+   const r=svg.getBoundingClientRect();
+   line(drag.b,[(e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height],'#16aae3',true)
+  };
+  board.onpointerup=board.onpointercancel=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   svg.querySelector('.wsDraft')?.remove();
+   if(drag.active){
+    skipClick=drag.b;
+    if(e.type==='pointerup')select(document.elementFromPoint(e.clientX,e.clientY)?.closest('.wsTile'))
+   }
+   drag=null
+  };
+  actionMap.wsPair=b=>{if(skipClick!==b)select(b);skipClick=null}
+ }
+ function find(){
+  const c=vowels[ws.step],list=shuffle([...(vowels+vowels+c+rand([...vowels.replace(c,'')]))]);
+  let n=0,total=list.filter(x=>x===c).length;
+  ws.reset=find;
+  page(title(lesson),t('Bulatkan semua huruf','Circle every')+' '+c,`<div class="wsTarget" style="background:${colours[ws.step]}">${c}</div><div class="wsBubbles">${list.map(v=>btn('wsFind',v,'wsBubble','',v)).join('')}</div>`,['ws_abc2',170,wsWord(c)],'0 / '+total,true);
+  actionMap.wsFind=(b,v)=>{
+   if(b.disabled)return;
+   if(v!==c)return retry(b,[wsWord(c)]);
+   score(c);b.disabled=true;b.style.borderColor=colours[ws.step];meter(++n,total);
+   if(n===total)finish([wsWord(c)],890,++ws.step===5?reward:find);else speak([wsWord(c)])
+  }
+ }
+ function paint(){
+  const list=shuffle([...(vowels.repeat(4))]);let n=0;
+  const key=[...vowels].map((c,i)=>btn('wsPickInk',c,'wsColour','',c)).join('');
+  ws.reset=paint;
+  page(title(lesson),t('Pilih warna dan sentuh vokal yang sama','Pick a colour and tap matching vowels'),'<div class="wsPalette">'+key+'</div><div class="wsPaint">'+list.map(v=>btn('wsPaint',v,'wsColour','',v)).join('')+'</div>',['ws_abc3'],'0 / '+list.length,true);
+  const ink=v=>colours[vowels.indexOf(v)];
+  let choice='a';
+  const refresh=()=>document.querySelectorAll('.wsPalette button').forEach(b=>{
+   b.style.background=ink(b.dataset.v);b.setAttribute('aria-pressed',b.dataset.v===choice)
+  });
+  refresh();
+  actionMap.wsPickInk=(b,v)=>{choice=v;refresh();speak([wsWord(v)])};
+  actionMap.wsPaint=(b,v)=>{
+   if(b.disabled)return;
+   if(v!==choice)return retry(b,[wsWord(choice)]);
+   score(v);b.style.background=ink(v);b.disabled=true;meter(++n,list.length);
+   if(n===list.length)finish([wsWord(v)],1050);else speak([wsWord(v)])
+  }
+ }
+ function trail(){
+  // Seven rows, six columns. The turns have distractor branches.
+  const route=[0,1,2,3,4,10,16,15,14,20,19,18,24,25,26,27,28,29,35,41,40,39,38,37,36,30];
+  const extras={5:'s',6:'q',7:'j',8:'r',11:'x',12:'h',13:'e',17:'d',21:'y',22:'t',23:'a',31:'i',32:'d',33:'t',34:'k'};
+  let at=0;
+  ws.reset=trail;
+  const tiles=range(42).map(i=>{const c=abc[route.indexOf(i)]||extras[i];return c?btn('wsTrail',c,'wsStep','',i):'<span></span>'}).join('');
+  page(title(lesson),t('Bantu arnab ikut a hingga z','Help Bunny follow a to z'),`<div class="wsQuest">${draw('rabbit')}<b>a</b>${icon('arrow')}<b class="wsNeed">a</b>${icon('arrow')}<b>z</b>${draw('carrot')}</div><div class="wsMaze">${tiles}</div>`,['ws_abc5',190,'ws_abc4',180,wsWord('a')],'0 / 26',true);
+  const grid=$('.wsMaze');
+  function step(b){
+   if(!b||b.disabled||busy)return;
+   if(+b.dataset.v!==route[at]){if(!b.classList.contains('wsTry'))retry(b,[wsWord(abc[at])]);return}
+   const c=abc[at];score(c);b.disabled=true;b.classList.add('wsDone');
+   if(at>0)b.dataset.from=String(route[at-1]-route[at]);
+   meter(++at,26);$('.wsNeed').textContent=abc[at]||'★';
+   if(at===26)finish([wsWord(c)],1150);else speak([wsWord(c)])
+  }
+  actionMap.wsTrail=step;
+  grid.onpointerdown=e=>{if(e.target.matches('.wsStep'))step(e.target)};
+  grid.onpointermove=e=>{if(e.buttons===1)step(document.elementFromPoint(e.clientX,e.clientY)?.closest('.wsStep'))}
+ }
+ return {match,find,paint,trail}
+})();
+const wsBody=(()=>{
+ const {ws,page,finish,score,retry,actionMap}=workbook;
+ const parts=['mata','hidung','telinga','mulut','kepala','tangan','kaki','lutut','kening','pipi','dagu','kulit','lidah'];
+ const voice=k=>'ws_parts'+(parts.indexOf(k)<8?10+parts.indexOf(k):20+parts.indexOf(k)-8);
+ const senses=[['mata','scope','Melihat'],['hidung','flower','Menghidu'],['telinga','music','Mendengar'],['lidah','candy','Merasa'],['kulit','teddy','Menyentuh']];
+ // Coordinates are shared by the name tags and picture quiz.
+ const pins={kepala:[152,40],kening:[122,81],mata:[179,100],hidung:[150,117],telinga:[224,111],pipi:[196,127],mulut:[149,135],dagu:[150,158],tangan:[75,244],lutut:[175,302],kaki:[114,341]};
+ function child(){
+  const side=`<ellipse cx="82" cy="110" rx="15" ry="20" fill="#ffac77"/><ellipse cx="80" cy="111" rx="7" ry="11" fill="#e37f61"/>`;
+  const eye=`<path d="M104 84Q117 75 130 82" stroke="#653223" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="121" cy="102" rx="13" ry="16" fill="white"/><ellipse cx="122" cy="102" rx="10" ry="13" fill="#442638"/><circle cx="119" cy="97" r="4" fill="white"/><ellipse cx="105" cy="125" rx="12" ry="7" fill="#ff9274"/>`;
+  const limbs=`<path d="M125 258L126 337H110" stroke="#ffb67f" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="301" r="9" fill="#ffa573"/><path d="M105 199L76 243" fill="none" stroke="#ffb67f" stroke-linecap="round" stroke-width="19"/><path d="M73 235l-10 3m11 3-11 11m15-9-7 15m10-15-2 12" fill="none" stroke="#ffb67f" stroke-linecap="round" stroke-width="7"/>`;
+  const both=x=>x+'<g transform="translate(300) scale(-1 1)">'+x+'</g>';
+  return `<ellipse cx="150" cy="350" rx="83" ry="8" fill="#a6ddef"/>${both(limbs)}
+  <path fill="#2362a3" d="M108 227H192L198 279H156L150 256L144 279H102Z"/>
+  <path d="M89 201Q109 158 150 161Q191 158 211 201L190 215V242Q150 251 110 242V215Z" fill="#0bada2"/>
+  <path d="M150 180l7 14 16 2-11 12 2 16-14-8-14 8 2-16-11-12 16-2" fill="#ffea52"/>
+  <path d="M136 149V164Q150 185 164 164V149" fill="#e98c5f"/>
+  ${both(side)}<rect x="81" y="32" width="138" height="131" rx="60" fill="#ffc28c"/>
+  <path d="M84 104C64 63 84 27 109 28C121 8 149 3 181 18Q205 20 215 11Q213 28 205 34Q237 53 216 100L201 67Q174 82 144 57Q132 72 96 74Z" fill="#62372b"/>
+  <path d="M101 48Q127 10 171 28Q130 28 116 50" fill="#90513a"/>
+  ${both(eye)}<path d="M145 110Q132 122 151 122Q160 122 157 117" fill="#ef9364"/>
+  <path d="M128 131Q150 136 172 131C168 160 132 160 128 131" fill="#812f3f"/><path d="M137 147Q149 136 163 147Q150 157 137 147" fill="#ff7283"/><path d="M132 132Q150 136 168 132Q166 142 132 137" fill="white"/>`
+ }
+ function pic(k){
+  if(k in cardArt)return draw(k);
+  const [x,y]=pins[k];
+  return `<svg class="img" viewBox="${x-32} ${y-32} 64 64">${child()}</svg>`
+ }
+ function picture(tags,focus,quiz){
+  const markers=tags.map(([key,side,row])=>{
+   const [x,y]=pins[key],sx=side?239:61,sy=48+row*82;
+   return `<path d="M${sx} ${sy}L${x} ${y}" stroke="${key===focus?'#db3961':'#1972a5'}" stroke-width="${key===focus?3:1.7}"/><circle cx="${x}" cy="${y}" r="${key===focus?5:3}" fill="${key===focus?'#ed2659':'#1376a4'}" stroke="white" stroke-width="1.6"/>`
+  }).join('');
+  const buttons=tags.map(([key,side,row])=>`<button class="wsTag ${key===focus?'wsHot':''}" data-a="wsTag" data-v="${key}" style="left:${side?77:0}%;top:${(48+82*row)/365*100}%">${quiz?'?':key}</button>`).join('');
+  return `<div class="wsDiagram"><svg viewBox="0 0 300 365">${child()}${markers}</svg>${buttons}</div>`
+ }
+ const labels=[['kepala',0,0],['mata',1,0],['hidung',0,1],['telinga',1,1],['tangan',0,2],['mulut',1,2],['kaki',0,3],['lutut',1,3]];
+ const face=[['kening',0,0],['mata',1,0],['hidung',0,1],['telinga',1,1],['mulut',0,2],['pipi',1,2],['dagu',0,3]];
+ function explore(word='mata',intro=true){
+  ws.mode='myBody';ws.focus=word;
+  const more=ws.face;
+  page(title(lesson),t('Sentuh nama dan jejak perkataan','Tap a name, then trace it'),picture(more?face:labels,word,false)+
+   '<div class="wsPencils">'+btn('wsWrite',draw('pencil')+word,'wsWrite','',word)+btn('wsFace',more?t('Badan','Body'):t('Muka','Face'),'wsListen')+'</div>',intro?['ws_train0',180,voice(word)]:[voice(word)],'');
+  actionMap.wsFace=()=>{ws.face=!ws.face;explore(ws.face?'kening':'mata',false)};
+  actionMap.wsTag=(b,k)=>explore(k,false)
+ }
+ function quiz(){
+  const c=ws.queue[ws.step],row=labels.find(a=>a[0]===c)||[c,c==='pipi'?1:0,c==='kening'?0:2];
+  const opts=pool(Object.keys(pins),c);
+  page(title(lesson),t('Ini anggota apa?','Which body part is this?'),picture([row],c,true)+'<div class="wsOptions">'+opts.map(v=>btn('wsBody',pic(v)+'<small>'+v+'</small>','wsChoice','',v)).join('')+'</div>',['ws_train2'],(ws.step+1)+' / '+ws.queue.length);
+  actionMap.wsTag=()=>speak([voice(c)]);
+  actionMap.wsBody=(b,v)=>{
+   if(v!==c)return retry(b,[voice(v)]);
+   score(c);b.classList.add('wsDone');$('.wsTag').textContent=c;
+   finish([voice(c)],1250,++ws.step===ws.queue.length?reward:quiz)
+  }
+ }
+ function start(mode){
+  if(mode==='myBody'){ws.face=false;return explore()}
+  const list=Object.keys(pins);
+  ws.queue=shuffle(range(5).map(i=>list[(i+stat(37).played*5)%list.length]));
+  quiz()
+ }
+ function sensePath(){
+  ws.reset=sensePath;
+  const j=ws.step,rows=[senses[j],senses[(j+1)%5],senses[(j+2)%5]];
+  const order=j%2?[2,0,1]:[1,2,0];
+  const start=[50,150,250],end=start.map((_,i)=>start[order.indexOf(i)]);
+  const route=i=>`M${start[i]} 14 C${start[i]} 98 ${end[i]} 87 ${end[i]} 151 S${end[i]+(i===1?66:-52)} 218 ${end[i]} 272`;
+  const chips=(list,last)=>'<div class="wsPorts">'+list.map(i=>`<span class="${!last&&i===0?'wsHot':''}">${draw(last?rows[i][1]:rows[i][0]==='kulit'?'tangan':rows[i][0])}<small>${rows[i][last?2:0]}</small></span>`).join('')+'</div>';
+  const field=`<svg viewBox="0 0 300 288" class="wsSenseBoard">${[1,2].map(i=>`<path class="wsTrack" d="${route(i)}"/><path class="wsDash" d="${route(i)}"/>`).join('')}</svg>`;
+  page(title(lesson),t('Ikut laluan titik kuning','Follow the yellow dot'),'<div class="wsSense">'+chips([0,1,2],false)+field+chips(order,true)+'</div>',['ws_train5',140,voice(rows[0][0])],(j+1)+' / 5',true);
+  wsGuide($('.wsSenseBoard'),[route(0)],()=>{
+   document.querySelectorAll('.wsPorts:last-child span')[order.indexOf(0)].classList.add('wsDone');
+   finish(['ws_senses'+j],2900,++ws.step===5?reward:sensePath)
+  },24)
+ }
+ return {start,voice,pic,senses,sensePath,explore}
+})();
+const wsSounds=(()=>{
+ const {ws,page,actionMap,finish,retry,score}=workbook;
+ let at=0,auto=false;
+ const soundOf=c=>['unit_'+c,230,'unit_'+c];
+ const chant=c=>[...soundOf(c),345,'exampleen_'+c];
+ const art=k=>k==='jam'?'<span class="wsJam">'+draw('jamberry')+'</span>':abcPicture(k);
+ function mark(word,c){
+  const i=c==='x'?word.length-1:0,n=c==='q'?2:1;
+  return word.slice(0,i)+'<b>'+word.slice(i,i+n)+'</b>'+word.slice(i+n)
+ }
+ function card(i){
+  at=(i+26)%26;const [c,w,k]=wsVocab[at];
+  ws.clips=chant(c);
+  $('.abcShow').innerHTML=`<span class="abcCard popin"><span class="abcPair">${c.toUpperCase()}<em>${c}</em></span><span class="abcArt">${art(k)}</span><span class="abcWord">${mark(w,c)}</span></span>`;
+  $('.abcShow').setAttribute('aria-label','Listen · '+w);
+  document.querySelectorAll('.abcKey').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===at)))
+ }
+ function stop(){
+  auto=false;introToken++;silence();
+  const button=$('.wsPh .abcAll');
+  if(button){button.innerHTML=icon('play')+'Play A–Z';button.setAttribute('aria-pressed',false)}
+ }
+ function learnSound(first=false){
+  ws.mode='phonics';auto=false;
+  const grid=wsVocab.map(([c],i)=>btn('wsSound',c.toUpperCase(),'abcKey colour'+i%4,c,i)).join('');
+  show('sheet',header('Phonics')+'<section class="abcPaper"><div class="abcViewer">'+circle('wsPrev','left','Previous')+btn('wsReplay','','abcShow')+circle('wsNext','arrow','Next')+'</div><div class="abcHelp">'+icon('sound')+'Listen and say the sound twice</div></section><div class="abcGrid">'+grid+btn('wsAll',icon('play')+'Play A–Z','abcAll')+'</div><div class="abcFoot">'+speaker()+go('wsQuiz','Play')+'</div>','wsPh');
+  card(at);speak(first?['ws_open0',240,...ws.clips]:ws.clips)
+ }
+ function listen(i){stop();abcEnable();card(i);speak(ws.clips)}
+ actionMap.wsSound=(b,v)=>listen(+v);
+ actionMap.wsPrev=()=>listen(at-1);
+ actionMap.wsNext=()=>listen(at+1);
+ actionMap.wsReplay=()=>listen(at);
+ actionMap.wsAll=async b=>{
+  if(auto)return stop();
+  abcEnable();auto=true;const token=++introToken;
+  b.innerHTML=icon('pause')+'Stop';b.setAttribute('aria-pressed',true);
+  for(let i=0;i<26;i++){
+   if(token!==introToken||muted||!state.sound)break;
+   card(i);await speak(ws.clips);await delay(750)
+  }
+  if(token===introToken)stop()
+ };
+ function quiz(){
+  ws.mode='phonQuiz';
+  const i=ws.queue[ws.step],[c,w]=wsVocab[i];
+  const rest=shuffle(wsVocab.filter(([a])=>a!==c&&!('ck'.includes(c)&&'ck'.includes(a))&&!(c==='x'&&a==='s')));
+  const opts=shuffle([wsVocab[i],...rest.slice(0,2)]);
+  page('Phonics',c==='x'?'Which word ends with this sound?':'Which picture starts with this sound?',
+  btn('wsHear',c.toUpperCase()+' '+c+icon('sound'),'wsTarget')+'<div class="wsOptions wsPictures">'+opts.map(([a,v,k])=>btn('wsAnswer',art(k)+'<small>'+v+'</small>','wsChoice','',a)).join('')+'</div>',
+  [c==='x'?'ws_open2':'ws_open1',250,...soundOf(c)],(ws.step+1)+' / 5');
+  actionMap.wsAnswer=(b,v)=>{
+   if(v!==c)return retry(b,['exampleen_'+v,300,...soundOf(c)]);
+   score(c);b.classList.add('wsDone');b.querySelector('small').innerHTML=mark(w,c);
+   finish(chant(c),2450,++ws.step===5?reward:quiz)
+  }
+ }
+ actionMap.wsQuiz=()=>{
+  stop();ws.failed=false;ws.step=0;
+  ws.queue=shuffle(range(5).map(i=>(at+i)%26));quiz()
+ };
+ return {start(){at=stat(12).played*5%26;learnSound(true)},back(){stop();if(ws.mode==='phonQuiz')learnSound();else menu(2)},stop}
+})();
