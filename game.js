@@ -59,7 +59,7 @@ function menu(i){
  }).join('');
  if(i===2)buttons+=libraryTile();
  show('menu',header('',back(),starBtn()+speaker())+`<div class="heading">${draw(lands[i])}<h1 data-text="${names()[i]}">${names()[i]}</h1></div>${i===0?abcEntry():""}<div class="tiles">${buttons}</div>`,i===0?'bmMenu':'');
- speak([i===3?discoveryVoice('land'):sound(i+2,i+2),sound(1,1)])
+ speak([i===1?'rbw_'+state.lang+'_say0':i===3?discoveryVoice('land'):sound(i+2,i+2),sound(1,1)])
 }
 function reviewPage(){
  day();
@@ -83,6 +83,7 @@ function introVoice(){
 }
 function learn(id,upper=false){
  id=newDaily(id,nextReview);
+ if(rainbow.includes(id))return rainbow.open(id);
  if([12,36,37].includes(id))return workbook.open(id);
  if(isStory(id))return openBook(id-32);
  if(id===35)return alphabet(true);
@@ -198,11 +199,12 @@ function reward(){
  if(review&&nextReview===state.done)state.done++;
  state.history.unshift({date:dateLocal(),id:lesson});state.history=state.history.slice(0,12);save();
  let text=review?state.done===9?t('Selesai','Finish'):t('Sambung','Continue'):t('Main lagi','Play again');
+ if(!review&&rainbow.includes(lesson))text=rainbow.nextLabel(text);
  show('reward',header('',back(),starBtn())+`<div class="confetti">${range(24).map(i=>`<i style="left:${Math.random()*100}%;background:${swatches[i%4]};animation-delay:${-Math.random()*3}s"></i>`).join('')}</div>
  <section class="panel prize"><div class="bigstar">${star}</div><h2>${t('Hebat!','Well done!')}</h2><b>+1 ${t('bintang','star')}</b>
  <div class="sticker popin">${draw(currentBadge)}</div><h3>${title(lesson)}</h3><p>${review?state.done+' / 9 '+t('selesai','complete'):t('Pelekat dalam album','Sticker in your album')}</p></section>
  <div class="lower">${homeBtn()}${go(review?'continue':'again',text,review?'play':'repeat')}</div>`);
- chime('star');speak([420,isStory(lesson)?'book_win':sound(11,11)])
+ chime('star');speak([420,lesson===2?'rbw_baca_4':lesson===1?'rbw_t6':rainbow.includes(lesson)?rainbow.cue(17):isStory(lesson)?'book_win':sound(11,11)])
 }
 function album(){
  const gallery=lands.flatMap((_,i)=>lessonIds(i));
@@ -240,7 +242,8 @@ function parents(){
  <p>${t('Ketuk huruf untuk mendengar semula atau pilih Dengar semua pada carta.','Tap a letter to hear it again or choose Play all on the chart.')}</p></details></section>`)
 }
 function appBack(){
- if(scene==='sheet'){workbook.back();return true}
+ if(scene==='sheet'){if(rainbow.includes(lesson))rainbow.back();else workbook.back();return true}
+ if(scene==='reward'&&rainbow.includes(lesson)&&!review){rainbow.back();return true}
  if(scene==='abcQuiz'||scene==='abcWin'){alphabet();return true}
  if(scene==='reader'||(isStory(lesson)&&['playing','reward'].includes(scene))){
    if(review)reviewPage();else library();return true
@@ -265,6 +268,8 @@ app.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  const act=b.dataset.a,v=b.dataset.v,i=+v;
  if(busy&&!['sound','home','back'].includes(act))return;
+ if(act?.startsWith('rbw')){rainbow.act(act,b,v);return}
+ if(act==='wsHear'&&rainbow.includes(lesson)){rainbow.act('rbwEcho');return}
  if(act?.startsWith('ws')){workbook.action(act,b,v);return}
  if(!(isle===4&&scene==='intro'&&(act==='next'||act==='previous'))&&!['count','choose','sound','repeat','repeatSlide','introRepeat','hello','abcPick','abcAnswer','abcReplay','abcAll','abcNext','abcPrev','abcHear','readAgain','readAuto','readNext','readPrev','readGo','readClue'].includes(act))chime();
  if(act==='alphabet'||(act||'').startsWith('abc')){abcAction(act,b,i);return}
@@ -279,7 +284,7 @@ app.addEventListener('click',ev=>{
  case 'island':menu(i);break;
  case 'sound':state.sound=!state.sound;save();silence();
  if(scene==='chart')stopRecital();
- if(scene==='sheet'){b.innerHTML=icon(state.sound?'sound':'mute');workbook.audio();break}
+ if(scene==='sheet'){b.innerHTML=icon(state.sound?'sound':'mute');if(rainbow.includes(lesson))rainbow.audio();else workbook.audio();break}
  if(scene==='alphabet'){abcStop();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound)speak(abcClips(letterAt));break}
  if(scene==='reader'){stopReading();b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){autoRead=true;readSentence()}break}
  if(scene==='parents')parents();else{b.innerHTML=icon(state.sound?'sound':'mute');if(state.sound){chime();if(scene==='intro')present();else if(scene==='map')announce();else speak(lastClips.length?lastClips:[sound(111,26)])}}break;
@@ -292,7 +297,7 @@ app.addEventListener('click',ev=>{
  case 'restartTrace':if(lesson===21)playDiscovery();else traceGame(current.x);break;
  case 'choose':choose(i);break;
  case 'count':countObject(b);break;
- case 'again':learn(lesson,high);break;
+ case 'again':if(rainbow.includes(lesson))rainbow.again();else learn(lesson,high);break;
  case 'album':album();break;
  case 'sticker':$('#tag').textContent=title(i)+(stat(i).played?'  ★ '+stat(i).played:'');chime(stat(i).played?'win':'tap');break;
  case 'review':reviewPage();break;
@@ -310,7 +315,7 @@ app.addEventListener('click',ev=>{
     else{busy=true;$('#result').textContent='↻';timer=setTimeout(gate,670)}
    }
   }break;
- case 'language':state.langSet=true;state.lang=t('en','ms');save();parents();break;
+ case 'language':rainbow.r.lang=null;state.langSet=true;state.lang=t('en','ms');save();parents();break;
  case 'effects':state.fx=!state.fx;save();parents();break;
  case 'observe':state.observed[i]=!state.observed[i];save();b.querySelector('i').innerHTML=state.observed[i]?icon('tick'):'';break
  }

@@ -33,7 +33,7 @@ async function speak(arr,remember=true){
    if(mine!==serial||muted)break;
    const a=audioContext(),src=a.createBufferSource();active=src;
    src.buffer=data;src.connect(a.destination);
-   await new Promise(done=>{src.onended=done;src.start();if(name.startsWith('book_'))markReading(name,src,a)});
+   await new Promise(done=>{src.onended=done;src.start();if(name.startsWith('book_'))markReading(name,src,a);else if(name.startsWith('rbw_petikan'))mari.mark(name,src,a)});
    if(mine===serial)active=null
   }catch(e){console.warn('Audio unavailable',name,String(e))}
  }

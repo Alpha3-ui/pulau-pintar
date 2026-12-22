@@ -1,1 +1,1 @@
-self.PULAU_VERSION = '1.7.0';
+self.PULAU_VERSION = '1.8.0';

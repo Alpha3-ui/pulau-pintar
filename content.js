@@ -6,13 +6,13 @@ try{Object.assign(state,JSON.parse(localStorage.getItem('pulau1')||'{}'))}catch(
 if(!state.langSet)state.lang='en';
 function save(){try{localStorage.setItem('pulau1',JSON.stringify(state))}catch(e){}}
 const t=(ms,en)=>state.lang==='ms'?ms:en;
-const names=()=>[t('Pulau BM','Malay Island'),t('Pulau Nombor','Number Island'),t('Pulau English','English Island'),t('Pulau Teroka','Discovery Island'),t('Pulau Alif','Alif Island')];
+const names=()=>[t('Pulau BM','Malay Island'),t('Pulau Pelangi','Rainbow Island'),t('Pulau English','English Island'),t('Pulau Teroka','Discovery Island'),t('Pulau Alif','Alif Island')];
 const lands=['bm','math','en','discover','alif'];
 const stickers=['shell','crab','turtle','dolphin','octopus','blowfish','star','penguin','seal','shrimp','squid','shark','otter','flamingo','parrot','snail','coral','whale','dp10','dz3','dk12','dp15','dp6','dk11'];
 const cards=[
- ['Vokal','Vowels','Aa',13],['Suku kata','Syllables','buku',15],['Cari gambar','Find it','kucing',17],
+ ['Vokal','Vowels','Aa',13],['Suku kata','Syllables','buku',15],['Mari Membaca','Mari Membaca','mariBook',17],
  ['Bunyi haiwan','Animal sounds','lembu',19],['Huruf awal','First letters','epal',21],['Jejak huruf','Trace letters','pencil',23],
- ['Kenal nombor','Numbers','123',25,28],['Jom kira','Counting','ikan',27,30],['Bentuk','Shapes','bentuk',29,32],
+ ['Kenal nombor','Numbers','123',25,28],['Jom kira','Counting','kitten',27,30],['Bentuk','Shapes','bentuk',29,32],
  ['Warna & saiz','Colour & size','palette',31,34],['Sambung pola','Patterns','pola',33,36],['Jejak angka','Trace digits','pencil',35,38],
  ['Phonics','Phonics','ears',13],['First words','First words','anjing',15],['Listen & do','Listen & do','clap',17],
  ['Sight words','Sight words','buku',19],['Rhyme time','Rhyme time','music',21],['Story time','Story time','whale',23],
@@ -57,6 +57,8 @@ function shape(k,color){
  return `<svg class="img tile-shape" viewBox="0 0 100 100" style="color:${color||['#10b8fa','#ffab21','#fa677c','#36c97d','#ffcf09','#ec61a5'][shapes.indexOf(k)]}" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">${p[k]}</svg>`
 }
 function draw(k){
+ if(k==='math')k='islaPelangi';
+ if(k==='mariBook')return mari.bookImage();
  if(k==='abcBadge')return '<b class="abcBadge">A<em>b</em></b>';
  if(typeof k==='string'&&k.startsWith('book_'))return pictureBook.symbol(k.slice(5));
  if(/^jewel[0-7]$/.test(k))return alifBadge(+k.slice(5));
